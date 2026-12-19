@@ -1,0 +1,22 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg"><stop stop-color="#102a1e"/><stop offset="1" stop-color="#1F3D2B"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#E8DCC4" opacity=".15"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0H1200V630H0Z"/>
+<path fill="url(#dots)" d="M640 0H1200V630H640Z"/>
+<g transform="translate(76 70) scale(1.25)">
+<path d="m24 2 20 11-20 11L4 13z" fill="#b49aff"/>
+<path d="M4 17l18 10v19L4 36z" fill="#8b5cf6"/>
+<path d="M44 17 26 27v19l18-10z" fill="#e8dcc4"/></g>
+<g fill="#E8DCC4" font-family="DejaVu Sans" font-weight="bold">
+<text x="150" y="115" font-size="42" letter-spacing="-2">Decode Lab</text>
+<text x="75" y="286" font-size="75" letter-spacing="-5">Don't memorize.</text>
+<text x="73" y="413" font-size="121" font-family="DejaVu Serif" font-style="italic" fill="#b995ff" letter-spacing="-9">Decode.</text>
+<path d="M80 451Q245 418 559 434Q331 437 248 452" stroke="#8b5cf6" stroke-width="6" fill="none"/>
+<text x="80" y="550" font-size="28" font-weight="normal">by decodewith.jatin</text></g>
+<g transform="translate(890 310) scale(6)">
+<path d="M-25 5 3-9 29 4 1 18Z" fill="#B096FF"/><path d="M-25 5 1 18V28L-25 15Z" fill="#8B5CF6"/><path d="M1 18 29 4V14L1 28" fill="#6036A8"/>
+<g transform="translate(0 -15)"><path d="M-25 5 3-9 29 4 1 18Z" fill="#fff0d3"/><path d="M-25 5 1 18V28L-25 15Z" fill="#e8dcc4"/><path d="M1 18 29 4V14L1 28" fill="#c1b496"/></g>
+<g transform="translate(0 -30)"><path d="M-25 5 3-9 29 4 1 18Z" fill="#B096FF"/><path d="M-25 5 1 18V28L-25 15Z" fill="#8B5CF6"/><path d="M1 18 29 4V14L1 28" fill="#6036A8"/></g>
+</g></svg>

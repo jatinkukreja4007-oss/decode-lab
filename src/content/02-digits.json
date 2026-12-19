@@ -1,0 +1,91 @@
+{
+  "slug": "digits",
+  "title": "Digits, reversal & palindromes",
+  "track": "Java foundations",
+  "difficulty": "Beginner",
+  "minutes": 8,
+  "prerequisites": [
+    "growth"
+  ],
+  "outcome": "Extract signed decimal digits and detect reversal overflow.",
+  "intuition": "The remainder after division by ten is the rightmost digit. The quotient gives you the part still to read. Building a number in the opposite order needs a separate accumulator, just like filling an empty row of boxes.",
+  "steps": [
+    "Keep the original number for a palindrome check. Start the reversed value at zero.",
+    "Take x % 10, then divide x by ten. Java integer division truncates toward zero, so −42 yields −2 and then −4.",
+    "Multiply the old result by ten and add the digit. For 1203 the intermediate results are 3, 30, 302 and 3021.",
+    "Compare the long result with int bounds before casting. For nonnegative inputs, equality with the original means the digits are a palindrome."
+  ],
+  "complexity": "Θ(d) digit operations and O(1) auxiliary space for d digits. A Java int has at most ten decimal digits.",
+  "pitfalls": "Do not negate Integer.MIN_VALUE in an int. Leading zeroes disappear, and a return of 0 can mean either overflow or a real zero.",
+  "code": "static int reverse(int x) {\n  long rev = 0;\n  do {\n    int d = x % 10;\n    rev = rev * 10 + d; x /= 10;\n  } while (x != 0);\n  return rev < Integer.MIN_VALUE || rev > Integer.MAX_VALUE ? 0 : (int) rev;\n}\nstatic boolean palindrome(int x) {\n  return x >= 0 && x == reverse(x);\n}",
+  "language": "Java",
+  "lab": "digits",
+  "format": "One signed 32-bit integer",
+  "presets": [
+    "1203",
+    "-420",
+    "0",
+    "1534236469",
+    "1221"
+  ],
+  "example": "1203",
+  "expected": "3021",
+  "questions": [
+    {
+      "id": "digits-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What does reverse(−120) return?",
+      "options": [
+        "-0210",
+        "-21",
+        "21"
+      ],
+      "answer": "-21",
+      "hints": [
+        "Take the signed remainder.",
+        "The first digit is zero."
+      ],
+      "rationale": "The digits are 0, −2, −1. The accumulator becomes 0, −2, −21."
+    },
+    {
+      "id": "digits-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "Why use a long accumulator?",
+      "options": [
+        "To store fractions",
+        "To make division round up",
+        "To check bounds before narrowing"
+      ],
+      "answer": "To check bounds before narrowing",
+      "hints": [
+        "An int can hold about two billion.",
+        "The reversed digits may exceed this even if the input fits."
+      ],
+      "rationale": "A long holds any reversal of ten decimal digits and allows a safe range check."
+    },
+    {
+      "id": "digits-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "Which of these inputs passes the nonnegative palindrome test?",
+      "options": [
+        "1001",
+        "-121",
+        "10"
+      ],
+      "answer": "1001",
+      "hints": [
+        "Keep the original number.",
+        "A minus sign fails the first test."
+      ],
+      "rationale": "1001 reads the same in reverse. Negative values are excluded and 10 reverses to 1."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "reverse(1203)",
+    "3021"
+  ]
+}

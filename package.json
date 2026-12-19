@@ -1,0 +1,21 @@
+{
+  "name": "decode-lab",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=24.12"},
+  "scripts": {
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:java": "node scripts/java.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "new": "node scripts/new.mjs",
+    "example": "node examples/trace.mjs"
+  }
+}

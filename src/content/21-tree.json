@@ -1,0 +1,89 @@
+{
+  "slug": "tree",
+  "title": "Inorder tree traversal",
+  "track": "Trees & graphs",
+  "difficulty": "Intermediate",
+  "minutes": 10,
+  "prerequisites": [
+    "recursion"
+  ],
+  "outcome": "Map array positions to children and visit a tree in inorder.",
+  "intuition": "A root separates two smaller trees. To read in order, finish the left subtree first, visit the node itself, then finish the right subtree. The call stack remembers the path back to each parent.",
+  "steps": [
+    "Store a complete tree in level order. The children of i live at 2i + 1 and 2i + 2.",
+    "An out-of-range index represents an empty subtree. Return without appending a value.",
+    "After the left call returns, record a[i]. Then visit the right child. Each real position is emitted once."
+  ],
+  "complexity": "Θ(n) time and O(h) auxiliary stack for a tree of height h. This complete layout has logarithmic height. Output needs O(n) space.",
+  "pitfalls": "Inorder produces sorted output only when the tree respects search-tree ordering. The studio models a complete tree without holes.",
+  "code": "static void visit(int[] a,int i,List<Integer> out) {\n  if(i>=a.length) return;\n  visit(a,2*i+1,out);\n  out.add(a[i]);\n  visit(a,2*i+2,out);\n}\nstatic List<Integer> run(int[] a) {\n  List<Integer> out=new ArrayList<>();\n  visit(a,0,out); return out;\n}",
+  "language": "Java",
+  "lab": "tree",
+  "format": "Complete binary tree in level order · up to 9 integers (−99 to 99)",
+  "presets": [
+    "4,2,6,1,3,5,7",
+    "1,9,2",
+    "8",
+    ""
+  ],
+  "example": "4,2,6,1,3,5,7",
+  "expected": "[1, 2, 3, 4, 5, 6, 7]",
+  "questions": [
+    {
+      "id": "tree-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "For level order [5, 7, 2], what is the inorder output?",
+      "options": [
+        "[2, 5, 7]",
+        "[5, 7, 2]",
+        "[7, 5, 2]"
+      ],
+      "answer": "[7, 5, 2]",
+      "hints": [
+        "7 is the left child.",
+        "Visit left, root, right."
+      ],
+      "rationale": "The tree is not a binary search tree. Inorder follows links rather than sorting."
+    },
+    {
+      "id": "tree-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the traversal time for n nodes?",
+      "options": [
+        "Θ(n)",
+        "Θ(log n)",
+        "Θ(n²)"
+      ],
+      "answer": "Θ(n)",
+      "hints": [
+        "Every value must appear.",
+        "Count the work outside the child calls."
+      ],
+      "rationale": "Each node is visited once with constant local work."
+    },
+    {
+      "id": "tree-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "Which index holds the right child of index 2 in a seven-item tree?",
+      "options": [
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "6",
+      "hints": [
+        "Use the zero-based formula.",
+        "Double the parent index and add two."
+      ],
+      "rationale": "In zero-based level order, the right child is at 2i + 2. Substituting i = 2 gives 6."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "run(new int[]{4,2,6,1,3,5,7})",
+    "[1, 2, 3, 4, 5, 6, 7]"
+  ]
+}

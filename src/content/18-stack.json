@@ -1,0 +1,89 @@
+{
+  "slug": "stack",
+  "title": "Stacks",
+  "track": "Data structures",
+  "difficulty": "Beginner",
+  "minutes": 7,
+  "prerequisites": [
+    "two-sum"
+  ],
+  "outcome": "Model last-in, first-out removal with a deque.",
+  "intuition": "Think of a stack of plates. The last plate placed on top is also the easiest one to take. This order is useful when undoing actions.",
+  "steps": [
+    "Read each token in order. A number joins the right end.",
+    "For out, take the newest item at the right end. The rightmost cell is the top.",
+    "Skip an empty removal. Record the removed values separately from the remaining contents."
+  ],
+  "complexity": "Amortized O(1) per deque operation, O(m) total for m bounded tokens. O(m) worst-case storage.",
+  "pitfalls": "Check emptiness before removing. The displayed output is the removal log. Items still waiting are shown separately.",
+  "code": "static List<Integer> run(String[] tokens) {\n  Deque<Integer> d=new ArrayDeque<>(); List<Integer> log=new ArrayList<>();\n  for (String t:tokens) {\n    if (!t.equals(\"out\")) d.addLast(Integer.valueOf(t));\n    else if (!d.isEmpty())\n      log.add(d.removeLast());\n  }\n  return log;\n}",
+  "language": "Java",
+  "lab": "stack",
+  "format": "Up to 12 comma-separated numbers (−99 to 99) or out",
+  "presets": [
+    "4,7,out,9,out",
+    "out",
+    "2,2,out,out,out",
+    ""
+  ],
+  "example": "4,7,out,9,out",
+  "expected": "[7, 9]",
+  "questions": [
+    {
+      "id": "stack-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "After 2, 9, out, what gets removed?",
+      "options": [
+        "2",
+        "Nothing",
+        "9"
+      ],
+      "answer": "9",
+      "hints": [
+        "Find the last addition.",
+        "Remove from the top."
+      ],
+      "rationale": "9 sits above 2 and leaves first."
+    },
+    {
+      "id": "stack-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "Which behavior fits undo?",
+      "options": [
+        "Last in, first out",
+        "First in, first out",
+        "Smallest first"
+      ],
+      "answer": "Last in, first out",
+      "hints": [
+        "Which edit should disappear first?",
+        "Focus on the most recent edit."
+      ],
+      "rationale": "Undo reverses the newest outstanding edit."
+    },
+    {
+      "id": "stack-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "What is logged for out, 4, 1, out, out?",
+      "options": [
+        "[4, 1]",
+        "[1, 4]",
+        "[0, 1, 4]"
+      ],
+      "answer": "[1, 4]",
+      "hints": [
+        "Ignore empty removals.",
+        "Read the new items in reverse."
+      ],
+      "rationale": "The empty operation adds no value. Then 1 leaves before 4."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "run(new String[]{\"4\",\"7\",\"out\",\"9\",\"out\"})",
+    "[7, 9]"
+  ]
+}

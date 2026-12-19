@@ -1,0 +1,91 @@
+{
+  "slug": "bubble",
+  "title": "Bubble sort",
+  "track": "Searching & sorting",
+  "difficulty": "Beginner",
+  "minutes": 8,
+  "prerequisites": [
+    "binary"
+  ],
+  "outcome": "Move a maximum to the end of each unsorted prefix.",
+  "intuition": "Think of one pass as a tournament between neighbors. The larger value of the first pair meets the next challenger. By the end of the pass a maximum has traveled all the way to the right.",
+  "steps": [
+    "Compare adjacent values. For 5 and 2, put 2 first. For 5 and 8, leave them alone.",
+    "Keep moving right. After one pass the example is [2, 5, 3, 6, 8], with 8 fixed.",
+    "Shorten the next pass by one. If a full pass makes no swap, every neighbor pair is already ordered."
+  ],
+  "complexity": "Best Θ(n) with early exit. Average Θ(n²) for random permutations of distinct keys and worst Θ(n²). Extra space O(1).",
+  "pitfalls": "Swap only for strict greater-than to preserve equal elements’ order. Reset the changed flag every pass. This method mutates its input.",
+  "code": "static int[] sort(int[] a) {\n  for (int end=a.length-1; end>0; end--) {\n    boolean changed=false;\n    for (int j=0; j<end; j++) if (a[j]>a[j+1]) {\n      int t=a[j]; a[j]=a[j+1]; a[j+1]=t;\n      changed=true;\n    }\n    if (!changed) break;\n  }\n  return a;\n}",
+  "language": "Java",
+  "lab": "bubble",
+  "format": "Up to 12 comma-separated integers (−99 to 99). Blank means empty.",
+  "presets": [
+    "5,2,8,3,6",
+    "3,2,1",
+    "1,2,3",
+    "3,-1,3,0",
+    ""
+  ],
+  "example": "5,2,8,3,6",
+  "expected": "[2, 3, 5, 6, 8]",
+  "questions": [
+    {
+      "id": "bubble-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "After one left-to-right pass on [4, 1, 3, 2], what remains?",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[1, 3, 2, 4]",
+        "[4, 3, 2, 1]"
+      ],
+      "answer": "[1, 3, 2, 4]",
+      "hints": [
+        "Track the largest item.",
+        "4 wins each comparison."
+      ],
+      "rationale": "The 4 moves three places. The pair 3, 2 has not yet met."
+    },
+    {
+      "id": "bubble-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the best case with the changed flag?",
+      "options": [
+        "Θ(n²)",
+        "Θ(1)",
+        "Θ(n)"
+      ],
+      "answer": "Θ(n)",
+      "hints": [
+        "Try an already sorted array.",
+        "A whole pass still has to finish."
+      ],
+      "rationale": "One pass checks n − 1 pairs before detecting no swaps."
+    },
+    {
+      "id": "bubble-3",
+      "type": "Concept",
+      "difficulty": "Intermediate",
+      "prompt": "Why avoid swapping equal keys?",
+      "options": [
+        "To preserve stability",
+        "To reverse the array",
+        "To skip smaller values"
+      ],
+      "answer": "To preserve stability",
+      "hints": [
+        "Imagine two labeled 3s.",
+        "They should keep their original order."
+      ],
+      "rationale": "Equal neighbors never cross if only strict inversions swap."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "Arrays.toString(sort(new int[]{5,2,8,3,6}))",
+    "[2, 3, 5, 6, 8]"
+  ],
+  "pdf": "bubble.pdf"
+}

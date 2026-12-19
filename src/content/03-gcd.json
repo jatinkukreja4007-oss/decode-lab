@@ -1,0 +1,89 @@
+{
+  "slug": "gcd",
+  "title": "Greatest common divisor",
+  "track": "Java foundations",
+  "difficulty": "Beginner",
+  "minutes": 7,
+  "prerequisites": [
+    "digits"
+  ],
+  "outcome": "Reduce a pair with Euclid’s remainder rule.",
+  "intuition": "Any size that exactly tiles two strips also tiles the leftover after removing whole copies of the shorter strip from the longer one. That leftover is a remainder, so the set of common divisors survives each reduction.",
+  "steps": [
+    "Take absolute values first. Work with nonnegative lengths.",
+    "Replace (48, 18) by (18, 12), then (12, 6). A positive remainder is smaller than the divisor.",
+    "At (6, 0), stop before another remainder operation. The nonzero value divides both original lengths."
+  ],
+  "complexity": "Best Θ(1) when b is zero. Worst O(log(min(|a|, |b|) + 1)) divisions for positive magnitudes, plus constant setup. Space O(1).",
+  "pitfalls": "Use the convention gcd(0,0) = 0 here. Widen before Math.abs so even the smallest int is handled.",
+  "code": "static long gcd(int x, int y) {\n  long a = Math.abs((long)x), b = Math.abs((long)y);\n  while (b != 0) {\n    long r = a % b;\n    a = b; b = r;\n  }\n  return a;\n}",
+  "language": "Java",
+  "lab": "gcd",
+  "format": "a ; b · integers from −9999 to 9999",
+  "presets": [
+    "48;18",
+    "0;0",
+    "-24;36",
+    "25;0"
+  ],
+  "example": "48;18",
+  "expected": "6",
+  "questions": [
+    {
+      "id": "gcd-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What is gcd(54, 24)?",
+      "options": [
+        "12",
+        "3",
+        "6"
+      ],
+      "answer": "6",
+      "hints": [
+        "First compute 54 % 24.",
+        "Now divide 24 by that remainder."
+      ],
+      "rationale": "The pairs reduce to (24,6) and then (6,0)."
+    },
+    {
+      "id": "gcd-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "When should this loop stop?",
+      "options": [
+        "When b is zero",
+        "When a is even",
+        "When a is smaller than b"
+      ],
+      "answer": "When b is zero",
+      "hints": [
+        "Look at the divisor.",
+        "A remainder by zero is invalid."
+      ],
+      "rationale": "At b = 0 the first number is the answer."
+    },
+    {
+      "id": "gcd-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "What is gcd(0, −9)?",
+      "options": [
+        "0",
+        "9",
+        "-9"
+      ],
+      "answer": "9",
+      "hints": [
+        "Normalize the signs.",
+        "Zero is divisible by any nonzero integer."
+      ],
+      "rationale": "The pair (0,9) becomes (9,0)."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "gcd(48,18)",
+    "6"
+  ]
+}

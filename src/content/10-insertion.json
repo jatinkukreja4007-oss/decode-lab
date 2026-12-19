@@ -1,0 +1,90 @@
+{
+  "slug": "insertion",
+  "title": "Insertion sort",
+  "track": "Searching & sorting",
+  "difficulty": "Beginner",
+  "minutes": 8,
+  "prerequisites": [
+    "selection"
+  ],
+  "outcome": "Insert a held key into the ordered prefix.",
+  "intuition": "Like arranging cards in your hand, keep one end sorted. Lift the next card before opening a gap. Larger cards slide one place right, while the lifted card stays safe.",
+  "steps": [
+    "The first item alone is sorted. Begin at index one and save the key.",
+    "While the left neighbor is larger, shift it right. A temporary duplicate is expected because the key is held separately.",
+    "When you run out of positions or reach a smaller or equal item, place the key at j + 1."
+  ],
+  "complexity": "Best Θ(n) on sorted input. Average Θ(n²) for random permutations of distinct keys and worst Θ(n²). Extra space O(1).",
+  "pitfalls": "Check j ≥ 0 before reading a[j]. Strict greater-than keeps equal keys stable. Forgetting to save the key destroys it on the first shift.",
+  "code": "static int[] sort(int[] a) {\n  for (int i=1; i<a.length; i++) {\n    int key=a[i], j=i-1;\n    while (j>=0 && a[j]>key) {\n      a[j+1]=a[j]; j--;\n    }\n    a[j+1]=key;\n  }\n  return a;\n}",
+  "language": "Java",
+  "lab": "insertion",
+  "format": "Up to 12 comma-separated integers (−99 to 99). Blank means empty.",
+  "presets": [
+    "5,2,8,3,6",
+    "3,2,1",
+    "1,2,3",
+    "3,-1,3,0",
+    ""
+  ],
+  "example": "5,2,8,3,6",
+  "expected": "[2, 3, 5, 6, 8]",
+  "questions": [
+    {
+      "id": "insertion-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "How many shifts insert 2 into the prefix [1, 4, 7]?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": "2",
+      "hints": [
+        "Scan from 7.",
+        "Stop when a value is at most 2."
+      ],
+      "rationale": "7 and 4 shift right. 1 stays in place."
+    },
+    {
+      "id": "insertion-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "Which input causes quadratic shifts for distinct values?",
+      "options": [
+        "Ascending",
+        "Descending",
+        "One element"
+      ],
+      "answer": "Descending",
+      "hints": [
+        "Each new key should travel as far as possible.",
+        "Make every key the smallest so far."
+      ],
+      "rationale": "The shift counts 1 through n − 1 sum to n(n − 1)/2."
+    },
+    {
+      "id": "insertion-3",
+      "type": "Concept",
+      "difficulty": "Intermediate",
+      "prompt": "Why save key before shifting?",
+      "options": [
+        "It sorts the suffix",
+        "It avoids checking bounds",
+        "Its slot will be overwritten"
+      ],
+      "answer": "Its slot will be overwritten",
+      "hints": [
+        "Look at the first destination.",
+        "The destination is index i."
+      ],
+      "rationale": "The first shift overwrites the original key, so a local copy is necessary."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "Arrays.toString(sort(new int[]{5,2,8,3,6}))",
+    "[2, 3, 5, 6, 8]"
+  ]
+}

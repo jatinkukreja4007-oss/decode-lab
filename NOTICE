@@ -1,0 +1,11 @@
+Decode Lab by Jatin Kukreja (2026)
+Original software, educational writing, vector diagrams and revision sheets are MIT licensed.
+The following assets retain their own licenses.
+
+DM Sans, DM Mono and Space Grotesk, local Latin subsets, SIL Open Font License 1.1.
+See src/assets/fonts/*-OFL.txt for copyright and full terms. Font files are
+embedded in the portable build and shipped locally in the static site.
+Lucide vector icons, extracted from the local lucide 1.8.0 distribution.
+ISC and MIT (Feather-derived icons). See src/assets/LUCIDE-LICENSE.txt.
+All listed notices are copied into the static output and embedded in the offline HTML.
+The optional QA utilities are not bundled with the site.

@@ -1,0 +1,88 @@
+{
+  "slug": "growth",
+  "title": "Loops & Big O",
+  "track": "Java foundations",
+  "difficulty": "Beginner",
+  "minutes": 9,
+  "prerequisites": [],
+  "outcome": "Count operations and tell four growth patterns apart.",
+  "intuition": "Imagine doubling your class size. Taking attendance twice doubles the work. Pairing every student with every student quadruples it. Big O gives an upper bound on growth as the input gets large. A tight bound describes the actual rate.",
+  "steps": [
+    "Count the two separate passes. Two lots of n gives 2n, which grows linearly.",
+    "Nest a full loop inside another. Each of n rows contributes n visits, including the diagonal.",
+    "Halve a positive integer until zero. Count the last 1 as well. For 8 the values are 8, 4, 2, 1.",
+    "Branch twice at each level until n is zero. There are 2ⁿ leaves and 2ⁿ⁺¹ − 1 total calls."
+  ],
+  "complexity": "Linear Θ(n), nested Θ(n²), halving Θ(log n) for positive growing n, branching Θ(2ⁿ). Loops use O(1) extra space. Recursive depth costs O(n).",
+  "pitfalls": "Two loops need not multiply. Check their bounds and nesting. The branching case counts leaves, not total calls. Use the shown modes and 0 ≤ n ≤ 8.",
+  "code": "static int count(int n, String mode) {\n  int c = 0;\n  if (mode.equals(\"sequential\")) {\n    for (int i=0; i<n; i++) c++;\n    for (int j=0; j<n; j++) c++;\n  } else if (mode.equals(\"nested\")) {\n    for (int i=0; i<n; i++)\n      for (int j=0; j<n; j++) c++;\n  } else if (mode.equals(\"halving\")) {\n    for (int i=n; i>0; i/=2) c++;\n  } else {\n    if (n==0) return 1;\n    return count(n-1, mode) + count(n-1, mode);\n  } return c;\n}",
+  "language": "Java",
+  "lab": "growth",
+  "format": "n (0–8) ; sequential, nested, halving or branching",
+  "presets": [
+    "4;sequential",
+    "4;nested",
+    "8;halving",
+    "3;branching"
+  ],
+  "example": "4;sequential",
+  "expected": "8",
+  "questions": [
+    {
+      "id": "growth-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "How many positive values does halving 16 visit?",
+      "options": [
+        "5",
+        "4",
+        "8"
+      ],
+      "answer": "5",
+      "hints": [
+        "Include the starting value.",
+        "The last two values are 2 and 1."
+      ],
+      "rationale": "16, 8, 4, 2 and 1 each contribute once."
+    },
+    {
+      "id": "growth-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the tight growth of two consecutive n-step loops?",
+      "options": [
+        "Θ(n²)",
+        "Θ(n)",
+        "Θ(log n)"
+      ],
+      "answer": "Θ(n)",
+      "hints": [
+        "Count one loop first.",
+        "Add the two counts."
+      ],
+      "rationale": "2n visits have the same growth rate as n."
+    },
+    {
+      "id": "growth-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "How many leaves does branching at depth 3 produce?",
+      "options": [
+        "7",
+        "15",
+        "8"
+      ],
+      "answer": "8",
+      "hints": [
+        "Each call has two children until depth 3.",
+        "Double the number on each level."
+      ],
+      "rationale": "There are 1, 2, 4, 8 calls per level. Only the eight final calls are leaves."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "count(4,\"sequential\")",
+    "8"
+  ]
+}

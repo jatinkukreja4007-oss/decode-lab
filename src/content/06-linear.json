@@ -1,0 +1,88 @@
+{
+  "slug": "linear",
+  "title": "Linear search",
+  "track": "Searching & sorting",
+  "difficulty": "Beginner",
+  "minutes": 6,
+  "prerequisites": [
+    "arrays"
+  ],
+  "outcome": "Find the first matching position without sorting.",
+  "intuition": "Check names on a list from the top. Before each comparison you know every earlier position failed. This makes the first success the earliest occurrence, even when the list is unordered.",
+  "steps": [
+    "Begin at index zero. Do not inspect a position if it is outside the array.",
+    "Compare the current value with the target. Return its index immediately on equality.",
+    "If the loop finishes, every comparison failed. Use −1 to distinguish failure from index zero."
+  ],
+  "complexity": "Best Θ(1) on a first hit. Worst Θ(n) on a miss or last hit. A uniformly distributed single hit averages (n+1)/2 comparisons. Space O(1).",
+  "pitfalls": "Return the index, not its value. A missing target and an empty input both produce −1.",
+  "code": "static int find(int[] a, int target) {\n  for (int i=0; i<a.length; i++)\n    if (a[i] == target) return i;\n  return -1;\n}",
+  "language": "Java",
+  "lab": "linear",
+  "format": "Array ; target · up to 12 integers, all fields −99 to 99",
+  "presets": [
+    "9,2,5,2;2",
+    "1,3,5;6",
+    ";4"
+  ],
+  "example": "9,2,5,2;2",
+  "expected": "1",
+  "questions": [
+    {
+      "id": "linear-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "Find 8 in [8, 4, 8]. Which index is returned?",
+      "options": [
+        "2",
+        "8",
+        "0"
+      ],
+      "answer": "0",
+      "hints": [
+        "Use zero-based positions.",
+        "Stop on the first success."
+      ],
+      "rationale": "Index zero matches and the function returns immediately."
+    },
+    {
+      "id": "linear-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the worst-case count of comparisons for n elements?",
+      "options": [
+        "n",
+        "1",
+        "log₂ n"
+      ],
+      "answer": "n",
+      "hints": [
+        "Consider a missing target.",
+        "No position can be ruled out without a comparison."
+      ],
+      "rationale": "An unsuccessful scan tests all n values."
+    },
+    {
+      "id": "linear-3",
+      "type": "Concept",
+      "difficulty": "Intermediate",
+      "prompt": "What does −1 signify here?",
+      "options": [
+        "Final position",
+        "Target absent",
+        "First position"
+      ],
+      "answer": "Target absent",
+      "hints": [
+        "Valid positions begin at zero.",
+        "The return is after the loop."
+      ],
+      "rationale": "No valid index is negative, so −1 is an unambiguous sentinel."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "find(new int[]{9,2,5,2},2)",
+    "1"
+  ]
+}

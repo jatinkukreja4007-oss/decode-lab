@@ -1,0 +1,90 @@
+{
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "track": "Data structures",
+  "difficulty": "Intermediate",
+  "minutes": 10,
+  "prerequisites": [
+    "frequency"
+  ],
+  "outcome": "Find two different original indices using a complement lookup.",
+  "intuition": "For a target of 9, seeing 7 reduces the problem to one question. Did a 2 appear earlier? Store a position for each earlier value and the answer can be looked up without sorting.",
+  "steps": [
+    "Scan left to right. At index i compute target − a[i] using a long.",
+    "Check the map before inserting. A hit gives an earlier index and i, so the two positions differ.",
+    "On a miss, preserve the first index for this value. If the loop finishes, return an empty array."
+  ],
+  "complexity": "Best Θ(1) for an immediate pair. Expected O(n) for a full scan with well-distributed hashing and amortized constant updates. O(n) auxiliary space. Hash collisions can increase time.",
+  "pitfalls": "Never use the same item twice. [3, 3] works for 6 because the second 3 sees the first. Sorting without carrying indices loses original positions.",
+  "code": "static int[] pair(int[] a,int target) {\n  Map<Long,Integer> seen=new HashMap<>();\n  for (int i=0;i<a.length;i++) {\n    long need=(long)target-a[i];\n    if (seen.containsKey(need))\n      return new int[]{seen.get(need),i};\n    seen.putIfAbsent((long)a[i],i);\n  }\n  return new int[0];\n}",
+  "language": "Java",
+  "lab": "two-sum",
+  "format": "Array ; target · up to 12 values (−99 to 99), target −198 to 198",
+  "presets": [
+    "2,7,11,15;9",
+    "3,3;6",
+    "1,2,5;9",
+    "-2,4,6;4"
+  ],
+  "example": "2,7,11,15;9",
+  "expected": "[0, 1]",
+  "questions": [
+    {
+      "id": "two-sum-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "For [3, 3] and target 6, which indices are returned?",
+      "options": [
+        "[0, 0]",
+        "[0, 1]",
+        "[]"
+      ],
+      "answer": "[0, 1]",
+      "hints": [
+        "Visit the first 3 alone.",
+        "The next 3 looks up the same value."
+      ],
+      "rationale": "Only index 1 finds an earlier 3. The first index is 0."
+    },
+    {
+      "id": "two-sum-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "Why look up the complement before insertion?",
+      "options": [
+        "To sort the keys",
+        "To remove duplicates",
+        "To prevent self-pairing"
+      ],
+      "answer": "To prevent self-pairing",
+      "hints": [
+        "Try [5] with target 10.",
+        "Should index 0 ever pair with itself?"
+      ],
+      "rationale": "Only earlier indices are eligible at lookup time."
+    },
+    {
+      "id": "two-sum-3",
+      "type": "Implement",
+      "difficulty": "Intermediate",
+      "prompt": "Choose the lookup key for a[i] = −2 and target 7. Inputs are integers in [−99, 99]. Example [9, −2] gives [0, 1].",
+      "options": [
+        "9",
+        "5",
+        "-9"
+      ],
+      "answer": "9",
+      "hints": [
+        "Write a sum equation.",
+        "Subtract the current value."
+      ],
+      "rationale": "7 − (−2) = 9. A single map pass needs expected O(n) time with good hashing and O(n) storage."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "Arrays.toString(pair(new int[]{2,7,11,15},9))",
+    "[0, 1]"
+  ],
+  "pdf": "two-sum.pdf"
+}

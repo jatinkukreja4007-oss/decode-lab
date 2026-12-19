@@ -1,0 +1,91 @@
+{
+  "slug": "merge",
+  "title": "Merge sort",
+  "track": "Searching & sorting",
+  "difficulty": "Intermediate",
+  "minutes": 12,
+  "prerequisites": [
+    "insertion"
+  ],
+  "outcome": "Split half-open ranges, then merge ordered runs without losing unread values.",
+  "intuition": "Two sorted queues can be combined by comparing only their fronts. Merge sort uses this insight recursively. First make the queues small enough to be sorted by definition, then combine them on the way back up.",
+  "steps": [
+    "For [l, r), stop if fewer than two items remain. Otherwise split at m.",
+    "Sort [l, m) and [m, r) independently. Copy the range after both return.",
+    "Keep a cursor on each copied run. Choose the smaller front or the only remaining front. Prefer the left on ties.",
+    "Write exactly r − l values. The copied range prevents writes from erasing unread elements."
+  ],
+  "complexity": "Θ(n log n) time across best and worst inputs for this version. O(n) peak auxiliary array space and O(log n) call depth.",
+  "pitfalls": "The buffer starts at offset zero even when l is positive. The left run ends before m − l. A right-biased tie would sacrifice stability.",
+  "code": "static void merge(int[] a, int l, int r) {\n  if (r-l<2) return;\n  int m=l+(r-l)/2;\n  merge(a,l,m); merge(a,m,r);\n  int[] b=Arrays.copyOfRange(a,l,r);\n  int i=0, j=m-l;\n  for (int k=l; k<r; k++) {\n    boolean left=i<m-l && (j>=b.length || b[i]<=b[j]);\n    a[k]=left ? b[i++] : b[j++];\n  }\n}\nstatic int[] sort(int[] a) {\n  merge(a,0,a.length); return a;\n}",
+  "language": "Java",
+  "lab": "merge",
+  "format": "Up to 12 comma-separated integers (−99 to 99). Blank means empty.",
+  "presets": [
+    "5,2,8,3,6",
+    "3,2,1",
+    "1,2,3",
+    "3,-1,3,0",
+    ""
+  ],
+  "example": "5,2,8,3,6",
+  "expected": "[2, 3, 5, 6, 8]",
+  "questions": [
+    {
+      "id": "merge-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "Which run supplies the third item when merging [1, 4] and [2, 3]?",
+      "options": [
+        "Left",
+        "Right",
+        "Neither"
+      ],
+      "answer": "Right",
+      "hints": [
+        "Take the smaller front twice.",
+        "Now compare 4 and 3."
+      ],
+      "rationale": "The order is 1 from left, 2 from right, 3 from right, 4 from left."
+    },
+    {
+      "id": "merge-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the time for this merge sort on an already sorted array?",
+      "options": [
+        "Θ(n)",
+        "Θ(log n)",
+        "Θ(n log n)"
+      ],
+      "answer": "Θ(n log n)",
+      "hints": [
+        "Does the code skip any merge?",
+        "Every level still copies and writes its ranges."
+      ],
+      "rationale": "All levels take linear work combined per level, even with sorted input."
+    },
+    {
+      "id": "merge-3",
+      "type": "Concept",
+      "difficulty": "Intermediate",
+      "prompt": "What happens if the right run empties first?",
+      "options": [
+        "Copy the rest of the left run",
+        "Stop writing",
+        "Reverse the left run"
+      ],
+      "answer": "Copy the rest of the left run",
+      "hints": [
+        "The unconsumed values are sorted.",
+        "The output still has free slots."
+      ],
+      "rationale": "Every element must be written once, so the remaining left values pass through."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "Arrays.toString(sort(new int[]{5,2,8,3,6}))",
+    "[2, 3, 5, 6, 8]"
+  ]
+}

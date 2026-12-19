@@ -1,0 +1,11 @@
+dist/
+node_modules/
+.DS_Store
+.env*
+*.log
+*.class
+coverage/
+/screenshots/
+drafts/
+.sites-runtime/
+src/content/generated-check.ts

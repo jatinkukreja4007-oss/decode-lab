@@ -1,0 +1,89 @@
+{
+  "slug": "fibonacci",
+  "title": "Fibonacci branches",
+  "track": "Recursion",
+  "difficulty": "Intermediate",
+  "minutes": 10,
+  "prerequisites": [
+    "factorial"
+  ],
+  "outcome": "See repeated subproblems in a two-branch call stack.",
+  "intuition": "To count ways to climb stairs one or two steps at a time, group paths by their last step. The two smaller counts add. The same recurrence appears in Fibonacci numbers, using F(0) = 0 and F(1) = 1.",
+  "steps": [
+    "For F(4), first evaluate F(3), keeping the F(4) frame waiting.",
+    "F(3) needs F(2) and F(1). Finish both, then save 2 in the outer call.",
+    "The outer right branch computes F(2) all over again. Return 2 + 1 = 3."
+  ],
+  "complexity": "Naive recursion takes Θ(φⁿ) calls where φ ≈ 1.618, also bounded by O(2ⁿ). Only O(n) frames coexist because the branches run in sequence.",
+  "pitfalls": "Total calls and maximum stack depth are different. Memoization would avoid recomputing values. This example accepts 0 through 7.",
+  "code": "static int fib(int n) {\n  if (n<=1) return n;\n  int left=fib(n-1);\n  int right=fib(n-2);\n  return left+right;\n}",
+  "language": "Java",
+  "lab": "fibonacci",
+  "format": "n from 0 to 7",
+  "presets": [
+    "4",
+    "0",
+    "1",
+    "6"
+  ],
+  "example": "4",
+  "expected": "3",
+  "questions": [
+    {
+      "id": "fibonacci-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What does fib(5) return?",
+      "options": [
+        "8",
+        "5",
+        "3"
+      ],
+      "answer": "5",
+      "hints": [
+        "Start with 0 and 1.",
+        "Add neighboring results."
+      ],
+      "rationale": "The sequence through index five is 0, 1, 1, 2, 3, 5."
+    },
+    {
+      "id": "fibonacci-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the auxiliary stack growth of this uncached version?",
+      "options": [
+        "Θ(2ⁿ)",
+        "Θ(1)",
+        "Θ(n)"
+      ],
+      "answer": "Θ(n)",
+      "hints": [
+        "Consider one active branch.",
+        "The longest branch decrements by one."
+      ],
+      "rationale": "Siblings run in sequence, so only a path of linear length is live at once."
+    },
+    {
+      "id": "fibonacci-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "How many times does fib(2) run inside fib(4)?",
+      "options": [
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "2",
+      "hints": [
+        "Draw both children of 4.",
+        "Expand the branch for 3."
+      ],
+      "rationale": "It runs directly under 4 and again under 3."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "fib(4)",
+    "3"
+  ]
+}

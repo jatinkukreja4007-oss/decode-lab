@@ -1,0 +1,89 @@
+{
+  "slug": "factorial",
+  "title": "Factorial",
+  "track": "Recursion",
+  "difficulty": "Beginner",
+  "minutes": 7,
+  "prerequisites": [
+    "recursion"
+  ],
+  "outcome": "Trace how a recursive call supplies a value to its caller.",
+  "intuition": "Arranging n distinct books starts with n choices for the first position. Every such choice leaves the same smaller problem with n − 1 books. The counts multiply.",
+  "steps": [
+    "Use 0! = 1 and 1! = 1. There is one way to arrange no books.",
+    "For 4!, wait for 3!, which waits for 2!, which waits for 1!.",
+    "Unwind with multiplication. The returned values are 1, 2, 6 and 24."
+  ],
+  "complexity": "Θ(n) time and Θ(n) stack for this direct recursion, counting bounded integer operations.",
+  "pitfalls": "Negative values are outside this definition. A Java long overflows above 20!. The studio limits inputs to ten.",
+  "code": "static long fact(int n) {\n  if (n<=1) return 1;\n  long child=fact(n-1);\n  return n*child;\n}",
+  "language": "Java",
+  "lab": "factorial",
+  "format": "n from 0 to 10",
+  "presets": [
+    "5",
+    "0",
+    "1",
+    "3"
+  ],
+  "example": "5",
+  "expected": "120",
+  "questions": [
+    {
+      "id": "factorial-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What does fact(4) return?",
+      "options": [
+        "24",
+        "10",
+        "16"
+      ],
+      "answer": "24",
+      "hints": [
+        "Use multiplication.",
+        "Compute 3! first."
+      ],
+      "rationale": "Each waiting frame multiplies by its own n as it returns. The product is 4 × 3 × 2 × 1 = 24."
+    },
+    {
+      "id": "factorial-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "Why is the base value one?",
+      "options": [
+        "It stops all Java methods",
+        "It leaves products unchanged",
+        "It is the smallest int"
+      ],
+      "answer": "It leaves products unchanged",
+      "hints": [
+        "Think about multiplying by zero.",
+        "The base participates in every result."
+      ],
+      "rationale": "One is the multiplicative identity. Returning zero would erase every product."
+    },
+    {
+      "id": "factorial-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "Which result returns immediately before fact(5) multiplies?",
+      "options": [
+        "120",
+        "6",
+        "24"
+      ],
+      "answer": "24",
+      "hints": [
+        "Look one frame deeper.",
+        "It waits for fact(4)."
+      ],
+      "rationale": "The child returns 24. The outer frame then makes 120."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "fact(5)",
+    "120"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "pandas",
+  "title": "Pandas loc vs iloc",
+  "track": "Data Lab",
+  "difficulty": "Beginner",
+  "minutes": 7,
+  "prerequisites": [
+    "arrays"
+  ],
+  "outcome": "Choose a row by its label or by its physical position.",
+  "intuition": "Picture a classroom register with missing roll numbers. The second row need not have label B. Pandas keeps labels separate from positions, so you can ask either question explicitly.",
+  "steps": [
+    "Build one score column with row labels A, C, F and K. Positions are 0, 1, 2 and 3.",
+    "For loc, look for the exact label and the column name. F selects 18 regardless of the missing letters.",
+    "For iloc, count from zero. Position 1 selects 30 and −1 selects the last score. Compare the highlights as you change presets."
+  ],
+  "complexity": "The four-row simulation has fixed cost. For a growing list a linear label scan is O(n), position access O(1). Real Pandas lookup depends on index type, uniqueness and caching.",
+  "pitfalls": "With integer labels, loc[1] still means the label 1. Duplicate labels can return several rows. This simulation uses unique labels and scalar selections only.",
+  "code": "import pandas as pd\ndf = pd.DataFrame({\"score\": [12, 30, 18, 42]}, index=[\"A\",\"C\",\"F\",\"K\"])\nprint(df.loc[\"F\", \"score\"])\nprint(df.iloc[1, 0])",
+  "language": "Python",
+  "lab": "pandas",
+  "format": "loc ; A, C, F or K  ·  iloc ; position −4 to 3",
+  "presets": [
+    "loc;F",
+    "iloc;1",
+    "iloc;-1",
+    "loc;A"
+  ],
+  "example": "loc;F",
+  "expected": "18",
+  "questions": [
+    {
+      "id": "pandas-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "With labels A, C, F, K and scores 12, 30, 18, 42, what is df.iloc[1, 0]?",
+      "options": [
+        "12",
+        "18",
+        "30"
+      ],
+      "answer": "30",
+      "hints": [
+        "Positions start at zero.",
+        "Look at the second row."
+      ],
+      "rationale": "The second row has label C and score 30."
+    },
+    {
+      "id": "pandas-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "Which selector uses row label F?",
+      "options": [
+        "df.loc[\"F\"]",
+        "df.iloc[\"F\"]",
+        "df.iloc[0]"
+      ],
+      "answer": "df.loc[\"F\"]",
+      "hints": [
+        "Labels may be strings.",
+        "The i in iloc indicates integer positions."
+      ],
+      "rationale": "loc selects by label. iloc expects positions."
+    },
+    {
+      "id": "pandas-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "What does df.iloc[−1, 0] return for scores 12, 30, 18, 42?",
+      "options": [
+        "12",
+        "42",
+        "18"
+      ],
+      "answer": "42",
+      "hints": [
+        "A negative position counts backward.",
+        "−1 means the final position."
+      ],
+      "rationale": "The negative row position counts backward from the end. Column zero of the final row contains 42."
+    }
+  ],
+  "source": "Original · Decode Lab"
+}

@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> decode-lab@1.0.0-rc.1 typecheck
+> node scripts/typecheck.mjs
+
+TypeScript compiler unavailable. Install the optional QA tools described in README.md.

@@ -1,0 +1,169 @@
+v24.24.0
+11.21.3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+up to date in 431ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> decode-lab@1.0.0-rc.1 validate
+> node scripts/validate.mjs
+
+26 lessons, 78 questions, 39 predictions, 16 complexity
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> decode-lab@1.0.0-rc.1 lint
+> node scripts/lint.mjs
+
+PASS syntax, whitespace, conflict markers, common secret signatures, runtime remote/code execution guards and dependency policy across 57 files
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> decode-lab@1.0.0-rc.1 test
+> node --test tests/*.test.mjs
+
+26 lessons, 78 questions, 39 predictions, 16 complexity
+✔ bank schema, answer keys, types and downloads (38.544672ms)
+✔ local calendar across years, daily challenge stability, streak grace and retry accuracy (3.373622ms)
+✔ import rejects unknown schema, slugs, dates and forged results (0.976714ms)
+26 lessons, 78 questions, 39 predictions, 16 complexity
+✔ digits edge cases (12.671564ms)
+✔ gcd edge cases (1.131187ms)
+✔ divisors edge cases (1.054548ms)
+✔ growth edge cases (11.401877ms)
+✔ arrays edge cases (0.346381ms)
+✔ recursion edge cases (0.660315ms)
+✔ factorial edge cases (0.327205ms)
+✔ fibonacci edge cases (1.977396ms)
+✔ subsets edge cases (0.589652ms)
+✔ linear edge cases (0.654513ms)
+✔ binary edge cases (0.392097ms)
+✔ frequency edge cases (0.353901ms)
+✔ two-sum edge cases (0.708653ms)
+✔ stack edge cases (0.338809ms)
+✔ queue edge cases (0.117762ms)
+✔ linked edge cases (0.238897ms)
+✔ tree edge cases (0.197905ms)
+✔ bfs edge cases (0.358616ms)
+✔ dfs edge cases (0.244565ms)
+✔ pandas edge cases (0.15947ms)
+✔ numpy edge cases (1.621808ms)
+✔ sql edge cases (0.426287ms)
+✔ bubble all small arrays (45.828483ms)
+✔ insertion all small arrays (42.950249ms)
+✔ merge all small arrays (54.101717ms)
+✔ selection all small arrays (58.421413ms)
+✔ reject invalid, unsafe and excessive inputs (1.590379ms)
+✔ immutable reproducible frames, valid code lines, no invalid focus or dangling pointers (38.380228ms)
+✔ stack order, frame counts, prime and palindrome flags (0.745697ms)
+✔ player seek, clamp, pause, reset, speed, timer and finish (505.746556ms)
+✔ recompute the 39 launch dry runs from operations and arithmetic (15.307813ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1033.467525
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> decode-lab@1.0.0-rc.1 test:java
+> node scripts/java.mjs
+
+PASS growth  8
+PASS digits  3021
+PASS gcd  6
+PASS divisors  [1, 36, 2, 18, 3, 12, 4, 9, 6]
+PASS arrays  10
+PASS linear  1
+PASS binary  4
+PASS bubble  [2, 3, 5, 6, 8]
+PASS selection  [2, 3, 5, 6, 8]
+PASS insertion  [2, 3, 5, 6, 8]
+PASS merge  [2, 3, 5, 6, 8]
+PASS recursion  [3, 2, 1]
+PASS factorial  120
+PASS fibonacci  3
+PASS subsets  [] [3] [2] [2, 3] [1] [1, 3] [1, 2] [1, 2, 3]
+PASS frequency  true
+PASS two-sum  [0, 1]
+PASS stack  [7, 9]
+PASS queue  [4, 7]
+PASS linked  [2, 4, 5, 8]
+PASS tree  [1, 2, 3, 4, 5, 6, 7]
+PASS bfs  [0, 1, 2, 3, 4, 5]
+PASS dfs  [0, 1, 3, 4, 2, 5]
+Pandas 2.2.3 NumPy 2.3.5 SQLite 3.55.0
+PASS pandas ['18', '30']
+PASS numpy ['[8, 12, 16]', '20']
+PASS SQL [40, 70, 70, 55, 40] 55
+PASS SQL [None, 9, 9] None
+PASS SQL [9, 8, 8] 8
+PASS SQL [] None
+PASS SQL [0, -1, None] -1
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> decode-lab@1.0.0-rc.1 example
+> node examples/trace.mjs
+
+{
+  line: 4,
+  operation: 'Compare',
+  explanation: 'Compare 6 with target 8.',
+  variables: { low: 0, mid: 2, high: 4, target: 8 },
+  state: {
+    values: [ 1, 4, 6, 8, 9 ],
+    focus: [ 2 ],
+    stack: [],
+    map: {},
+    links: [],
+    marks: { low: 0, mid: 2, high: 4 },
+    visited: [],
+    result: ''
+  }
+}
+Narrow Discard through mid.
+Compare Compare 8 with target 8.
+Return Target found at index 3.
+Result 3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> decode-lab@1.0.0-rc.1 build
+> node scripts/build.mjs
+
+26 lessons, 78 questions, 39 predictions, 16 complexity
+Built static site in dist/ and self-contained dist/Decode-Lab.html
+(node:434) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS generated import, 109 preset traces. Largest preset 78 frames.
+index.html 1040 bytes
+app/main.js 4861 bytes
+app/learn.js 11679 bytes
+app/studio.js 11737 bytes
+catalog.js 66697 bytes
+engine/index.js 19249 bytes
+style.css 29129 bytes
+Decode-Lab.html 324234 bytes
+social.png 79740 bytes
+public/sheets/binary.pdf
+Pages:           1
+Page size:       595.276 x 841.89 pts (A4)
+CHECK YOURSELF
+Jatin Kukreja
+public/sheets/bubble.pdf
+Pages:           1
+Page size:       595.276 x 841.89 pts (A4)
+CHECK YOURSELF
+Jatin Kukreja
+public/sheets/recursion.pdf
+Pages:           1
+Page size:       595.276 x 841.89 pts (A4)
+CHECK YOURSELF
+Jatin Kukreja
+public/sheets/two-sum.pdf
+Pages:           1
+Page size:       595.276 x 841.89 pts (A4)
+CHECK YOURSELF
+Jatin Kukreja

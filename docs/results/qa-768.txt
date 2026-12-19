@@ -1,0 +1,8 @@
+Running 768
+PASS home, playback, reload, navigation, filter, bookmark, quiz link, editor, seek, URL round trip (clipboard stub)
+PASS hints, wrong answer, retry, score, reveal, implementation, PDF bytes, print handler, saved activity
+PASS motion, export bytes, confirmed reset, JSON import, timer start, Pandas preset
+PASS Fibonacci tree, nine call nodes and reset
+PASS 11 directories and supporting pages, 104 topic pages, 26 final states and horizontal bounds
+PASS single HTML navigation, sort and embedded PDF
+DONE 768

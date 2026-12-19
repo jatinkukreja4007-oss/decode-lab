@@ -1,0 +1,89 @@
+{
+  "slug": "bfs",
+  "title": "Breadth-first search",
+  "track": "Trees & graphs",
+  "difficulty": "Intermediate",
+  "minutes": 11,
+  "prerequisites": [
+    "tree"
+  ],
+  "outcome": "Explore an unweighted graph by distance from a source.",
+  "intuition": "Imagine ripples spreading one edge at a time. A queue holds the frontier. Since earlier discoveries leave first, every vertex at a smaller distance is processed before more distant ones.",
+  "steps": [
+    "Mark the source and enqueue it. Marks record discovery, while the output records processing.",
+    "Remove the front vertex and append it. Scan its adjacency list in input order.",
+    "Mark each unseen neighbor immediately and enqueue it. Continue until the queue is empty. Restart in unseen components to cover a disconnected graph."
+  ],
+  "complexity": "O(V + E) including visited initialization for adjacency lists. O(V) auxiliary memory for marks and the queue.",
+  "pitfalls": "Waiting until removal to mark a vertex can produce duplicate queue entries. Fewest edges means shortest path only for equal edge costs.",
+  "code": "static void visit(List<List<Integer>> g,int s,boolean[] seen,List<Integer> out) {\n  Deque<Integer> q=new ArrayDeque<>();\n  seen[s]=true; q.add(s);\n  while(!q.isEmpty()) {\n    int v=q.remove(); out.add(v);\n    for(int w:g.get(v)) if(!seen[w]) {\n      seen[w]=true; q.add(w);\n    }\n  }\n}\nstatic List<Integer> run() {\n  var g=List.of(List.of(1,2),List.of(0,3,4),List.of(0,5),List.of(1),List.of(1),List.of(2));\n  List<Integer> out=new ArrayList<>();\n  visit(g,0,new boolean[g.size()],out); return out;\n}",
+  "language": "Java",
+  "lab": "bfs",
+  "format": "Vertices (1–8) ; undirected edges in visit order ; start vertex",
+  "presets": [
+    "6;0-1,0-2,1-3,1-4,2-5;0",
+    "5;0-1,1-2,3-4;0",
+    "3;0-1,1-2,2-0;1",
+    "1;;0"
+  ],
+  "example": "6;0-1,0-2,1-3,1-4,2-5;0",
+  "expected": "[0, 1, 2, 3, 4, 5]",
+  "questions": [
+    {
+      "id": "bfs-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "Start at 0 with edges 0–1, 0–2, 1–3 in this order. What is BFS order?",
+      "options": [
+        "[0, 1, 2, 3]",
+        "[0, 1, 3, 2]",
+        "[3, 2, 1, 0]"
+      ],
+      "answer": "[0, 1, 2, 3]",
+      "hints": [
+        "Queue both neighbors of 0.",
+        "2 is waiting when 3 arrives."
+      ],
+      "rationale": "1 and 2 are one edge away. Both leave the queue before 3."
+    },
+    {
+      "id": "bfs-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "When should a new neighbor be marked?",
+      "options": [
+        "After every vertex finishes",
+        "On discovery",
+        "Only if isolated"
+      ],
+      "answer": "On discovery",
+      "hints": [
+        "Two vertices may share a neighbor.",
+        "Avoid two copies in the queue."
+      ],
+      "rationale": "Marking before enqueue prevents another parent from scheduling it again."
+    },
+    {
+      "id": "bfs-3",
+      "type": "Complexity",
+      "difficulty": "Intermediate",
+      "prompt": "How much time does a full adjacency-list BFS need in a connected graph?",
+      "options": [
+        "Θ(V² + E²)",
+        "Θ(log V)",
+        "Θ(V + E)"
+      ],
+      "answer": "Θ(V + E)",
+      "hints": [
+        "Count vertex removals.",
+        "An undirected edge is scanned twice."
+      ],
+      "rationale": "Each vertex is processed once and every adjacency entry is examined."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "run()",
+    "[0, 1, 2, 3, 4, 5]"
+  ]
+}

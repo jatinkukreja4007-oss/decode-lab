@@ -1,0 +1,89 @@
+{
+  "slug": "arrays",
+  "title": "Arrays & running sums",
+  "track": "Java foundations",
+  "difficulty": "Beginner",
+  "minutes": 6,
+  "prerequisites": [
+    "divisors"
+  ],
+  "outcome": "Use zero-based indexing and maintain a running total.",
+  "intuition": "An array stores a fixed number of positions. Two positions can hold the same value. A useful loop invariant is that just before index i, the sum already includes every position strictly before i.",
+  "steps": [
+    "Set sum to zero, the total for the empty prefix.",
+    "Read index i exactly once. Add its value even if you have seen it before.",
+    "Advance i until it equals the length. At that point the prefix is the entire array."
+  ],
+  "complexity": "Θ(n) time in every case, O(1) extra space. Access by a valid index is constant time.",
+  "pitfalls": "The last valid index is length − 1. Use a long sum to avoid adding two large ints in 32 bits. The empty array sums to zero.",
+  "code": "static long total(int[] a) {\n  long sum = 0;\n  for (int i=0; i<a.length; i++)\n    sum += a[i];\n  return sum;\n}",
+  "language": "Java",
+  "lab": "arrays",
+  "format": "Up to 12 comma-separated integers (−99 to 99). Blank means empty.",
+  "presets": [
+    "3,-1,4,4",
+    "0",
+    "5,-5",
+    ""
+  ],
+  "example": "3,-1,4,4",
+  "expected": "10",
+  "questions": [
+    {
+      "id": "arrays-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What is the running sum after index 2 in [6, −2, 5, 7]?",
+      "options": [
+        "4",
+        "9",
+        "16"
+      ],
+      "answer": "9",
+      "hints": [
+        "Start counting at zero.",
+        "Include the first three positions."
+      ],
+      "rationale": "6 − 2 + 5 = 9. The last 7 is still unread."
+    },
+    {
+      "id": "arrays-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What extra space does the running sum use?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "answer": "O(1)",
+      "hints": [
+        "Exclude the input.",
+        "Count the accumulator and loop variable."
+      ],
+      "rationale": "Two scalar variables suffice whatever the length."
+    },
+    {
+      "id": "arrays-3",
+      "type": "Implement",
+      "difficulty": "Intermediate",
+      "prompt": "Complete the loop guard to sum all positions, including an empty array. Example [2, 2] gives 4.",
+      "options": [
+        "i < a.length",
+        "i <= a.length",
+        "i < a.length - 1"
+      ],
+      "answer": "i < a.length",
+      "hints": [
+        "An empty array must skip the loop.",
+        "The last index is one below length."
+      ],
+      "rationale": "The strict bound visits indices 0 and 1 for two elements. Time is linear and extra space is constant."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "total(new int[]{3,-1,4,4})",
+    "10"
+  ]
+}

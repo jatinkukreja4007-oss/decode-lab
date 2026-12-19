@@ -1,0 +1,89 @@
+{
+  "slug": "dfs",
+  "title": "Depth-first search",
+  "track": "Trees & graphs",
+  "difficulty": "Intermediate",
+  "minutes": 11,
+  "prerequisites": [
+    "bfs"
+  ],
+  "outcome": "Follow one path deeply, then backtrack through unfinished neighbors.",
+  "intuition": "A walk through a maze needs two memories. A mark tells you which rooms you have already entered. A stack tells you which junction to return to when a path ends.",
+  "steps": [
+    "Enter an unseen vertex and mark it immediately. Record it before visiting neighbors.",
+    "Follow the first unseen neighbor to completion. An edge back to a marked vertex returns immediately.",
+    "Once all neighbors are done, unwind to the caller. Only the start component is reached unless you restart elsewhere."
+  ],
+  "complexity": "O(V + E) on adjacency lists including initialized marks, O(V) extra memory in the worst case for marks and depth.",
+  "pitfalls": "Ignoring the visited array on an undirected edge creates a loop. DFS visit order depends on neighbor order and need not give a shortest route.",
+  "code": "static void visit(List<List<Integer>> g,int v,boolean[] seen,List<Integer> out) {\n  if(seen[v]) return;\n  seen[v]=true; out.add(v);\n  for(int w:g.get(v)) visit(g,w,seen,out);\n}\nstatic List<Integer> run() {\n  var g=List.of(List.of(1,2),List.of(0,3,4),List.of(0,5),List.of(1),List.of(1),List.of(2));\n  List<Integer> out=new ArrayList<>();\n  visit(g,0,new boolean[g.size()],out); return out;\n}",
+  "language": "Java",
+  "lab": "dfs",
+  "format": "Vertices (1–8) ; undirected edges in visit order ; start vertex",
+  "presets": [
+    "6;0-1,0-2,1-3,1-4,2-5;0",
+    "5;0-1,1-2,3-4;0",
+    "3;0-1,1-2,2-0;1",
+    "1;;0"
+  ],
+  "example": "6;0-1,0-2,1-3,1-4,2-5;0",
+  "expected": "[0, 1, 3, 4, 2, 5]",
+  "questions": [
+    {
+      "id": "dfs-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "Start at 0 with edges 0–1, 0–2, 1–3 in order. What is recursive DFS order?",
+      "options": [
+        "[0, 1, 2, 3]",
+        "[0, 1, 3, 2]",
+        "[0, 3, 1, 2]"
+      ],
+      "answer": "[0, 1, 3, 2]",
+      "hints": [
+        "Follow 1 before 2.",
+        "Finish the child of 1 first."
+      ],
+      "rationale": "DFS follows 0, 1, 3, unwinds to 0 and then takes 2."
+    },
+    {
+      "id": "dfs-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "How can DFS cover disconnected components?",
+      "options": [
+        "Drop visited marks",
+        "Visit only the start twice",
+        "Restart at each unseen vertex"
+      ],
+      "answer": "Restart at each unseen vertex",
+      "hints": [
+        "There is no connecting edge.",
+        "Keep marks between starts."
+      ],
+      "rationale": "Each fresh start covers one previously unreached component."
+    },
+    {
+      "id": "dfs-3",
+      "type": "Complexity",
+      "difficulty": "Intermediate",
+      "prompt": "What is the maximum recursion depth order on a path of V vertices?",
+      "options": [
+        "Θ(V)",
+        "Θ(log V)",
+        "Θ(1)"
+      ],
+      "answer": "Θ(V)",
+      "hints": [
+        "Start from an endpoint.",
+        "Each new vertex continues the same branch."
+      ],
+      "rationale": "A full chain stays active until the far end returns."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "run()",
+    "[0, 1, 3, 4, 2, 5]"
+  ]
+}

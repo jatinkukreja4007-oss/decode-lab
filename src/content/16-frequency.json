@@ -1,0 +1,89 @@
+{
+  "slug": "frequency",
+  "title": "Frequency maps",
+  "track": "Data structures",
+  "difficulty": "Beginner",
+  "minutes": 8,
+  "prerequisites": [
+    "arrays"
+  ],
+  "outcome": "Store one running count per distinct array value.",
+  "intuition": "If you tally votes on a sheet, every name gets a single row. A hash map does the same job with keys. Its value records the count so far, regardless of the spacing between repeats.",
+  "steps": [
+    "Create an empty map. No key has a count yet.",
+    "Read the previous count or zero if the key is absent. Add one and store it back.",
+    "After processing i entries, all frequencies sum to i. Use that as a quick consistency check."
+  ],
+  "complexity": "Expected Θ(n) time under well-distributed hashing with amortized constant map updates. O(k) extra space for k distinct values. Collisions can make operations slower.",
+  "pitfalls": "Frequency and position answer different questions. HashMap iteration order is unspecified. Empty input produces an empty map.",
+  "code": "static Map<Integer,Integer> frequency(int[] a) {\n  Map<Integer,Integer> freq=new HashMap<>();\n  for (int x:a)\n    freq.put(x,freq.getOrDefault(x,0)+1);\n  return freq;\n}",
+  "language": "Java",
+  "lab": "frequency",
+  "format": "Up to 12 comma-separated integers (−99 to 99). Blank means empty.",
+  "presets": [
+    "4,2,4,-1,2,4",
+    "5,5",
+    "3",
+    ""
+  ],
+  "example": "4,2,4,-1,2,4",
+  "expected": "{\"2\":2,\"4\":3,\"-1\":1}",
+  "questions": [
+    {
+      "id": "frequency-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What count is stored for −1 in [−1, 0, −1, −1]?",
+      "options": [
+        "3",
+        "2",
+        "0"
+      ],
+      "answer": "3",
+      "hints": [
+        "Treat negative keys like other keys.",
+        "Visit positions 0, 2 and 3."
+      ],
+      "rationale": "Three input positions contain −1."
+    },
+    {
+      "id": "frequency-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "If every value is identical, how many map entries are used for n > 0?",
+      "options": [
+        "n",
+        "1",
+        "0"
+      ],
+      "answer": "1",
+      "hints": [
+        "Count keys, not updates.",
+        "The same key is overwritten."
+      ],
+      "rationale": "One key stores the entire count regardless of n."
+    },
+    {
+      "id": "frequency-3",
+      "type": "Implement",
+      "difficulty": "Intermediate",
+      "prompt": "For up to 12 integers, choose the initial count for an absent key before adding 1. Input [7] must give count 1.",
+      "options": [
+        "1",
+        "-1",
+        "0"
+      ],
+      "answer": "0",
+      "hints": [
+        "The value has not appeared yet.",
+        "Solve initial + 1 = 1."
+      ],
+      "rationale": "Starting at zero gives the correct first count and expected linear total time with O(k) storage."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "frequency(new int[]{4,2,4,-1,2,4}).equals(Map.of(4,3,2,2,-1,1))",
+    "true"
+  ]
+}

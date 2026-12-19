@@ -1,0 +1,89 @@
+{
+  "slug": "divisors",
+  "title": "Divisors & prime numbers",
+  "track": "Java foundations",
+  "difficulty": "Beginner",
+  "minutes": 8,
+  "prerequisites": [
+    "gcd"
+  ],
+  "outcome": "List paired divisors and decide whether a number is prime.",
+  "intuition": "Finding one factor immediately reveals its partner. In any product equal to n, at least one factor is at most √n. That makes a scan through the smaller factors sufficient.",
+  "steps": [
+    "Start at one. A zero candidate would cause division by zero.",
+    "For each exact division, record both i and n / i. For 36, the pair starting at 4 is (4, 9).",
+    "If the partners match, record just one copy. A count of two means that only 1 and n divide n."
+  ],
+  "complexity": "Θ(√n) tests and O(1) working memory beyond the returned list of divisors.",
+  "pitfalls": "One has only one positive divisor. Use i ≤ n / i to avoid overflowing i * i for large ints. Output follows discovery order.",
+  "code": "static List<Integer> divisors(int n) {\n  List<Integer> out = new ArrayList<>();\n  for (int i=1; i<=n/i; i++) {\n    if (n%i != 0) continue;\n    out.add(i);\n    if (i != n/i) out.add(n/i);\n  }\n  return out;\n}",
+  "language": "Java",
+  "lab": "divisors",
+  "format": "Positive integer from 1 to 400",
+  "presets": [
+    "36",
+    "1",
+    "2",
+    "37"
+  ],
+  "example": "36",
+  "expected": "[1, 36, 2, 18, 3, 12, 4, 9, 6]",
+  "questions": [
+    {
+      "id": "divisors-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "How many distinct positive divisors does 16 have?",
+      "options": [
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "5",
+      "hints": [
+        "List the pairs.",
+        "The middle pair is (4,4)."
+      ],
+      "rationale": "They are 1, 2, 4, 8 and 16. Count the square root once."
+    },
+    {
+      "id": "divisors-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the tight number of loop iterations for positive n?",
+      "options": [
+        "Θ(n)",
+        "Θ(√n)",
+        "Θ(log n)"
+      ],
+      "answer": "Θ(√n)",
+      "hints": [
+        "Check the last possible i.",
+        "The condition is equivalent to i² ≤ n."
+      ],
+      "rationale": "Every integer through floor(√n) is tested."
+    },
+    {
+      "id": "divisors-3",
+      "type": "Concept",
+      "difficulty": "Intermediate",
+      "prompt": "Why is 2 prime under this test?",
+      "options": [
+        "The loop never runs",
+        "It is odd",
+        "It has exactly two divisors"
+      ],
+      "answer": "It has exactly two divisors",
+      "hints": [
+        "Try i = 1.",
+        "The partner is n / i."
+      ],
+      "rationale": "The first pair is (1,2). There are no further candidates."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "divisors(36)",
+    "[1, 36, 2, 18, 3, 12, 4, 9, 6]"
+  ]
+}

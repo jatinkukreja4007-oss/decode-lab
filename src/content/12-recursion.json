@@ -1,0 +1,90 @@
+{
+  "slug": "recursion",
+  "title": "The call stack",
+  "track": "Recursion",
+  "difficulty": "Beginner",
+  "minutes": 8,
+  "prerequisites": [
+    "growth"
+  ],
+  "outcome": "Predict output by separating descent from return.",
+  "intuition": "Each call owns a fresh value of n. The caller waits at the recursive line while its child runs. When the child finishes, execution resumes just below that line with the caller’s original local variables.",
+  "steps": [
+    "Start at 3. Printing before each recursive call gives 3, 2, 1 as new frames arrive.",
+    "The call at zero returns without printing. That base case stops further growth.",
+    "Move the print below the call. The waiting frames now print in reverse order as they leave, giving 1, 2, 3."
+  ],
+  "complexity": "Θ(n) time and Θ(n) call stack for positive n, plus output. Even when printing after the call, each frame stays alive while waiting.",
+  "pitfalls": "Return before recursing at zero. An extra recursive call in the same frame would change both work and output. Here a list records printed values for easy checking.",
+  "code": "static void print(int n, boolean before, List<Integer> out) {\n  if (n<=0) return;\n  if (before) out.add(n);\n  print(n-1,before,out);\n  if (!before) out.add(n);\n}\nstatic List<Integer> run(int n, boolean before) {\n  List<Integer> out=new ArrayList<>();\n  print(n,before,out); return out;\n}",
+  "language": "Java",
+  "lab": "recursion",
+  "format": "n (0–10) ; before or after",
+  "presets": [
+    "3;before",
+    "3;after",
+    "0;before",
+    "5;after"
+  ],
+  "example": "3;before",
+  "expected": "[3, 2, 1]",
+  "questions": [
+    {
+      "id": "recursion-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What does n = 4 record in after mode?",
+      "options": [
+        "[4, 3, 2, 1]",
+        "[0, 1, 2, 3, 4]",
+        "[1, 2, 3, 4]"
+      ],
+      "answer": "[1, 2, 3, 4]",
+      "hints": [
+        "Do not print on descent.",
+        "The zero frame returns first."
+      ],
+      "rationale": "The first waiting nonzero frame has n = 1. Each caller then appends its own value."
+    },
+    {
+      "id": "recursion-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the maximum number of simultaneous frames of print for n ≥ 0?",
+      "options": [
+        "n + 1",
+        "n",
+        "2ⁿ"
+      ],
+      "answer": "n + 1",
+      "hints": [
+        "Count the first frame.",
+        "The base case also needs a frame."
+      ],
+      "rationale": "Values n down to 0 are all active just before the first return."
+    },
+    {
+      "id": "recursion-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "For n = 0, which output is recorded?",
+      "options": [
+        "[0]",
+        "[]",
+        "[1]"
+      ],
+      "answer": "[]",
+      "hints": [
+        "Inspect the first statement.",
+        "Neither print line has run."
+      ],
+      "rationale": "The guard returns before any append."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "run(3,true)",
+    "[3, 2, 1]"
+  ],
+  "pdf": "recursion.pdf"
+}

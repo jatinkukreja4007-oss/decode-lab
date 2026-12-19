@@ -1,0 +1,86 @@
+{
+  "slug": "numpy",
+  "title": "NumPy indexing & slices",
+  "track": "Data Lab",
+  "difficulty": "Beginner",
+  "minutes": 7,
+  "prerequisites": [
+    "pandas"
+  ],
+  "outcome": "Translate negative offsets and predict the bounds of a one-dimensional slice.",
+  "intuition": "Indices identify items. A slice identifies a stretch between boundaries. Leaving the right boundary open lets two neighboring slices join without duplicating an element.",
+  "steps": [
+    "Let n be the array length. For a negative index, first add n. For example, −2 points to the second-last item.",
+    "For unit-stride slices, clip both bounds to the interval from zero to n.",
+    "Keep positions from start up to but excluding stop. When stop is at or before start, return an empty slice."
+  ],
+  "complexity": "Normalizing two bounds costs O(1). A basic one-dimensional NumPy slice usually creates a view in O(1). Displaying k values here copies them in O(k) time and storage.",
+  "pitfalls": "An out-of-range scalar index raises an error. Slice bounds clip instead. The simulator covers scalar indexing and step 1 slices and does not model shared memory.",
+  "code": "import numpy as np\na = np.array([4, 8, 12, 16, 20])\nprint(a[1:4].tolist())\nprint(a[-1])",
+  "language": "Python",
+  "lab": "numpy",
+  "format": "Array ; start ; stop or array ; index ; position · 12 values max (−99 to 99), slice bounds −24 to 24",
+  "presets": [
+    "4,8,12,16,20;1;4",
+    "4,8,12,16,20;index;-1",
+    "2,4,6,8;-3;-1",
+    "3,4,5;2;1",
+    ";0;2"
+  ],
+  "example": "4,8,12,16,20;1;4",
+  "expected": "[8, 12, 16]",
+  "questions": [
+    {
+      "id": "numpy-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "What is [4, 8, 12, 16, 20] sliced from 1 to 4 with step 1?",
+      "options": [
+        "[8, 12, 16]",
+        "[8, 12, 16, 20]",
+        "[4, 8, 12, 16]"
+      ],
+      "answer": "[8, 12, 16]",
+      "hints": [
+        "Skip index zero.",
+        "Do not take index four."
+      ],
+      "rationale": "Positions 1, 2 and 3 contribute."
+    },
+    {
+      "id": "numpy-2",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "For [3, 6, 9, 12], what is a[−2]?",
+      "options": [
+        "6",
+        "9",
+        "12"
+      ],
+      "answer": "9",
+      "hints": [
+        "Add the length to −2.",
+        "The resulting index is 2."
+      ],
+      "rationale": "Zero-based index 2 contains 9."
+    },
+    {
+      "id": "numpy-3",
+      "type": "Concept",
+      "difficulty": "Intermediate",
+      "prompt": "For length 3, what happens with a[1:99]?",
+      "options": [
+        "It always raises IndexError",
+        "It pads with zeros",
+        "It stops at the end"
+      ],
+      "answer": "It stops at the end",
+      "hints": [
+        "Think about a slice, not a scalar.",
+        "Clip the stop to 3."
+      ],
+      "rationale": "The two remaining values are selected."
+    }
+  ],
+  "source": "Original · Decode Lab"
+}

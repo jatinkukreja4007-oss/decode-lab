@@ -1,0 +1,89 @@
+{
+  "slug": "queue",
+  "title": "Queues",
+  "track": "Data structures",
+  "difficulty": "Beginner",
+  "minutes": 7,
+  "prerequisites": [
+    "stack"
+  ],
+  "outcome": "Model first-in, first-out removal with a deque.",
+  "intuition": "A ticket line preserves arrival order. New arrivals join at the back. Service takes the person at the front. A deque can update either end without shifting a whole array.",
+  "steps": [
+    "Read each token in order. A number joins the right end.",
+    "For out, take the oldest item at the left end. The leftmost cell is the front.",
+    "Skip an empty removal. Record the removed values separately from the remaining contents."
+  ],
+  "complexity": "Amortized O(1) per deque operation, O(m) total for m bounded tokens. O(m) worst-case storage.",
+  "pitfalls": "Check emptiness before removing. The displayed output is the removal log. Items still waiting are shown separately.",
+  "code": "static List<Integer> run(String[] tokens) {\n  Deque<Integer> d=new ArrayDeque<>(); List<Integer> log=new ArrayList<>();\n  for (String t:tokens) {\n    if (!t.equals(\"out\")) d.addLast(Integer.valueOf(t));\n    else if (!d.isEmpty())\n      log.add(d.removeFirst());\n  }\n  return log;\n}",
+  "language": "Java",
+  "lab": "queue",
+  "format": "Up to 12 comma-separated numbers (−99 to 99) or out",
+  "presets": [
+    "4,7,out,9,out",
+    "out",
+    "2,2,out,out,out",
+    ""
+  ],
+  "example": "4,7,out,9,out",
+  "expected": "[4, 7]",
+  "questions": [
+    {
+      "id": "queue-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "After 2, 9, out, what gets removed?",
+      "options": [
+        "2",
+        "9",
+        "Nothing"
+      ],
+      "answer": "2",
+      "hints": [
+        "Find the earliest addition.",
+        "Remove from the front."
+      ],
+      "rationale": "2 arrived first and leaves first."
+    },
+    {
+      "id": "queue-2",
+      "type": "Concept",
+      "difficulty": "Beginner",
+      "prompt": "Where should a new ticket join?",
+      "options": [
+        "Front",
+        "Back",
+        "Middle"
+      ],
+      "answer": "Back",
+      "hints": [
+        "Preserve existing arrival order.",
+        "All earlier tickets go first."
+      ],
+      "rationale": "Joining the back keeps the line fair."
+    },
+    {
+      "id": "queue-3",
+      "type": "Predict",
+      "difficulty": "Intermediate",
+      "prompt": "What is logged for 3, 6, out, 1, out?",
+      "options": [
+        "[6, 1]",
+        "[3, 1]",
+        "[3, 6]"
+      ],
+      "answer": "[3, 6]",
+      "hints": [
+        "Process the first removal.",
+        "6 was waiting before 1 arrived."
+      ],
+      "rationale": "3 leaves first. The remaining 6 precedes 1."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "run(new String[]{\"4\",\"7\",\"out\",\"9\",\"out\"})",
+    "[4, 7]"
+  ]
+}

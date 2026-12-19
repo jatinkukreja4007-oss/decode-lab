@@ -1,0 +1,85 @@
+{
+  "slug": "sql",
+  "title": "Second-highest distinct salary",
+  "track": "Data Lab",
+  "difficulty": "Beginner",
+  "minutes": 9,
+  "prerequisites": [
+    "numpy"
+  ],
+  "outcome": "Separate the second row from the second distinct value.",
+  "intuition": "Two employees can share the top salary. If you skip only one employee, you may still see the maximum. Ranking the distinct values first gives each salary level exactly one place.",
+  "steps": [
+    "Use an Employee table with a numeric salary column. Ignore NULL, then keep one row per distinct amount.",
+    "Order those amounts from largest to smallest. For 40, 70, 70, 55, 40 the ranked list is 70, 55, 40.",
+    "Skip one amount and take one. Wrapping the subquery as a scalar returns NULL when no second distinct row exists."
+  ],
+  "complexity": "One possible plan hashes n rows and sorts k distinct values in expected O(n + k log k) time and O(k) space. Actual SQL plans depend on the engine and indexes.",
+  "pitfalls": "LIMIT and OFFSET here use SQLite-style syntax. Keep DISTINCT inside the subquery. The simulation accepts numeric rows only and shows NULL for an absent second value.",
+  "code": "SELECT (\n  SELECT DISTINCT salary FROM Employee WHERE salary IS NOT NULL\n  ORDER BY salary DESC LIMIT 1 OFFSET 1\n) AS second_highest;",
+  "language": "SQL",
+  "lab": "sql",
+  "format": "Up to 12 comma-separated non-null salary units (−99 to 99)",
+  "presets": [
+    "40,70,70,55,40",
+    "9,9",
+    "8,7,7",
+    ""
+  ],
+  "example": "40,70,70,55,40",
+  "expected": "55",
+  "questions": [
+    {
+      "id": "sql-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "For salaries [9, 9, 6, 2], what is the second distinct salary?",
+      "options": [
+        "9",
+        "6",
+        "2"
+      ],
+      "answer": "6",
+      "hints": [
+        "Remove duplicate levels.",
+        "Order the remaining amounts descending."
+      ],
+      "rationale": "The distinct ranking is 9, 6, 2."
+    },
+    {
+      "id": "sql-2",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "For salaries [5, 5], what does the scalar query return?",
+      "options": [
+        "5",
+        "0",
+        "NULL"
+      ],
+      "answer": "NULL",
+      "hints": [
+        "Count distinct amounts.",
+        "There is no row after the first."
+      ],
+      "rationale": "An empty scalar subquery yields NULL in SQLite."
+    },
+    {
+      "id": "sql-3",
+      "type": "Concept",
+      "difficulty": "Intermediate",
+      "prompt": "Which keyword removes duplicate salary levels?",
+      "options": [
+        "DISTINCT",
+        "OFFSET",
+        "DESC"
+      ],
+      "answer": "DISTINCT",
+      "hints": [
+        "One keyword controls uniqueness.",
+        "DESC only changes order."
+      ],
+      "rationale": "DISTINCT collapses equal selected values before the offset is applied."
+    }
+  ],
+  "source": "Original · Decode Lab"
+}

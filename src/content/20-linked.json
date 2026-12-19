@@ -1,0 +1,89 @@
+{
+  "slug": "linked",
+  "title": "Linked list insertion",
+  "track": "Data structures",
+  "difficulty": "Intermediate",
+  "minutes": 11,
+  "prerequisites": [
+    "queue"
+  ],
+  "outcome": "Traverse to a predecessor and insert without dropping the suffix.",
+  "intuition": "Each node owns a value and a reference to its successor. Unlike an array, there is no jump directly to position i. A temporary node before the head lets insertion at zero follow the same steps as insertion in the middle.",
+  "steps": [
+    "Link a dummy node to the original head. Advance a predecessor pointer exactly index times.",
+    "Connect the new node to the predecessor’s old successor first. This preserves the rest of the chain.",
+    "Link the predecessor to the new node and return dummy.next. At the tail, the saved successor is null."
+  ],
+  "complexity": "Best Θ(1) at the head. Worst Θ(n) to reach the tail. O(1) additional references and one new node.",
+  "pitfalls": "Overwriting prev.next before saving the old link can lose the suffix or create a cycle. The index must lie between zero and length inclusive.",
+  "code": "static class Node {\n  int v; Node next; Node(int x){ v=x; }\n}\nstatic Node insert(Node head,int index,int x) {\n  Node dummy=new Node(0), prev=dummy; dummy.next=head;\n  for(int i=0;i<index;i++) prev=prev.next;\n  Node node=new Node(x);\n  node.next=prev.next;\n  prev.next=node;\n  return dummy.next;\n}\nstatic String run() {\n  Node h=new Node(2); h.next=new Node(5); h.next.next=new Node(8);\n  List<Integer> a=new ArrayList<>();\n  for(Node p=insert(h,1,4);p!=null;p=p.next) a.add(p.v);\n  return a.toString();\n}",
+  "language": "Java",
+  "lab": "linked",
+  "format": "Array ; index from 0 to length ; value · up to 12 integers from −99 to 99",
+  "presets": [
+    "2,5,8;1;4",
+    ";0;3",
+    "1,2;2;3",
+    "8;0;7"
+  ],
+  "example": "2,5,8;1;4",
+  "expected": "[2, 4, 5, 8]",
+  "questions": [
+    {
+      "id": "linked-1",
+      "type": "Predict",
+      "difficulty": "Beginner",
+      "prompt": "Insert 6 at index 1 into [4, 8]. What is the list?",
+      "options": [
+        "[6, 4, 8]",
+        "[4, 6, 8]",
+        "[4, 8, 6]"
+      ],
+      "answer": "[4, 6, 8]",
+      "hints": [
+        "Positions begin at zero.",
+        "Find the node containing 4."
+      ],
+      "rationale": "Its new successor is 6, whose next points to 8."
+    },
+    {
+      "id": "linked-2",
+      "type": "Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What does it cost to insert if a valid predecessor is already known?",
+      "options": [
+        "Θ(n)",
+        "Θ(log n)",
+        "Θ(1)"
+      ],
+      "answer": "Θ(1)",
+      "hints": [
+        "Traversal is already done.",
+        "Count the changed references."
+      ],
+      "rationale": "Only a constant number of links change."
+    },
+    {
+      "id": "linked-3",
+      "type": "Implement",
+      "difficulty": "Intermediate",
+      "prompt": "Insert at a valid position in a list of 0–12 nodes. Which link comes before prev.next = node? Example [1, 3] becomes [1, 2, 3].",
+      "options": [
+        "node.next = prev.next",
+        "node.next = prev",
+        "prev.next = null"
+      ],
+      "answer": "node.next = prev.next",
+      "hints": [
+        "Keep a path to the suffix.",
+        "The old next is still available."
+      ],
+      "rationale": "Save the old successor on node first. Locating prev costs O(n) worst case and the update uses O(1) space."
+    }
+  ],
+  "source": "Original · Decode Lab",
+  "java": [
+    "run()",
+    "[2, 4, 5, 8]"
+  ]
+}
