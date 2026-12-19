@@ -32,7 +32,7 @@ function header(page){
   $$('#nav a').forEach(a=>a.onclick=()=>menu(false))
   document.onkeydown=e=>{if(e.key==='Escape'&&$('#nav.open')){menu(false);$('.hamburger').focus()}}
   document.onclick=e=>{if(!e.target.closest('header'))menu(false)}
-  $('header').onfocusout=e=>{if(!$('header').contains(e.relatedTarget))menu(false)}
+  $('header').onfocusout=e=>{if(e.relatedTarget&&!$('header').contains(e.relatedTarget))menu(false)}
   $('[data-act="theme"]').onclick=()=>{p.theme=p.theme==='forest'?'sand':'forest';persist();theme()}
   theme()
 }
